@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cj12m8074v5ef"]
+
+[ext_resource type="Script" uid="uid://dbadgp61kkd0w" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_30cdx"]
+
+[node name="Player" type="CharacterBody2D" unique_id=183716324 groups=["player"]]
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=911198189]
+scale = Vector2(0.65, 0.65)
+shape = SubResource("CircleShape2D_30cdx")

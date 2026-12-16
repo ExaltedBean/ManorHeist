@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bsscq5we6ikna"]
+
+[ext_resource type="Script" uid="uid://d0asi461y1g8s" path="res://guard.gd" id="1_opr0s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_opr0s"]
+
+[node name="Guard" type="CharacterBody2D" unique_id=1925681575]
+collision_layer = 4
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_opr0s")
+chase_speed = 120.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1217905960]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1298511474]
+scale = Vector2(0.65, 0.65)
+shape = SubResource("CircleShape2D_opr0s")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=984513533]
+path_desired_distance = 12.0
+target_desired_distance = 12.0
+avoidance_enabled = true
+radius = 24.0
+time_horizon_agents = 2.0
+time_horizon_obstacles = 1.0
+
+[node name="VisionCone" type="Area2D" parent="." unique_id=211569761]
+rotation = 3.1415927
+collision_layer = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionCone" unique_id=715952013]
+scale = Vector2(1.5671312, 2.1875)
+build_mode = 1
+polygon = PackedVector2Array(0, 1, 31.267332, 60.799995, -33.181644, 60.34286)
+
+[node name="VisionRay" type="RayCast2D" parent="." unique_id=964478412]
+target_position = Vector2(0, -50)
+collision_mask = 3
+
+[node name="SearchTimer" type="Timer" parent="." unique_id=556106413]
+wait_time = 3.0
+one_shot = true
+
+[node name="ChaseLostTimer" type="Timer" parent="." unique_id=1080822164]
+wait_time = 2.0
+one_shot = true

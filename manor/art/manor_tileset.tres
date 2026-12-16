@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" load_steps=10 format=3]
+[gd_resource type="TileSet" format=3 uid="uid://dm1158n77qmjc"]
 
-[ext_resource type="Texture2D" path="res://art/manor_tiles.png" id="1_yfu55"]
+[ext_resource type="Texture2D" uid="uid://be3lko6k0afta" path="res://art/manor_tiles.png" id="1_yfu55"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_21eg2"]
 vertices = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
@@ -36,7 +36,7 @@ texture_region_size = Vector2i(32, 32)
 0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_21eg2")
 0:0/0/custom_data_0 = "floor"
 1:0/0 = 0
-1:0/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_ls7ny")
+1:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ls7ny")
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:0/0/custom_data_0 = "wall"
 2:0/0 = 0
@@ -61,8 +61,8 @@ texture_region_size = Vector2i(32, 32)
 [resource]
 tile_size = Vector2i(32, 32)
 occlusion_layer_0/light_mask = 1
-physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 0
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 5
 navigation_layer_0/layers = 1
 custom_data_layer_0/name = "kind"
 custom_data_layer_0/type = 4
