@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://safe.gd" id="1_safe"]
+[ext_resource type="Texture2D" uid="uid://be3lko6k0afta" path="res://art/manor_tiles.png" id="2_tiles"]
+[ext_resource type="FontFile" uid="uid://bqtobn27vki88" path="res://font/CloisterBlack.ttf" id="3_font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_safe"]
+size = Vector2(32, 32)
+
+[sub_resource type="LabelSettings" id="LabelSettings_safe"]
+font = ExtResource("3_font")
+
+[node name="Safe" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_safe")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(64, 32, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_safe")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -100.0
+offset_top = -36.0
+offset_right = 100.0
+offset_bottom = -16.0
+label_settings = SubResource("LabelSettings_safe")
+horizontal_alignment = 1

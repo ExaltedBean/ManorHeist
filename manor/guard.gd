@@ -51,7 +51,16 @@ func _physics_process(_delta):
 		State.SEARCH:
 			search()
 
+	var move_speed := velocity.length()
 	move_and_slide()
+	if is_on_wall() and move_speed > 0.0:
+		var n := get_wall_normal()
+		var to_next := global_position.direction_to(nav_agent.get_next_path_position())
+		var tangent := Vector2(-n.y, n.x)
+		if tangent.dot(to_next) < 0.0:
+			tangent = -tangent
+		velocity = (n * 0.5 + tangent).normalized() * move_speed
+		move_and_slide()
 
 
 func patrol():
@@ -62,7 +71,7 @@ func patrol():
 
 	var target = patrol_points[patrol_index].global_position
 
-	nav_agent.target_position = target
+	set_nav_target(target)
 
 	move_along_navigation(patrol_speed)
 
@@ -82,7 +91,7 @@ func chase():
 		if not chase_lost_timer.is_stopped():
 			chase_lost_timer.stop()
 
-		nav_agent.target_position = player.global_position
+		set_nav_target(player.global_position)
 
 		move_along_navigation(chase_speed)
 
@@ -98,7 +107,7 @@ func chase():
 		if chase_lost_timer.is_stopped():
 			chase_lost_timer.start()
 
-		nav_agent.target_position = last_known_position
+		set_nav_target(last_known_position)
 
 		move_along_navigation(chase_speed)
 
@@ -115,7 +124,7 @@ func search():
 
 		return
 
-	nav_agent.target_position = last_known_position
+	set_nav_target(last_known_position)
 
 	move_along_navigation(patrol_speed)
 
@@ -125,6 +134,11 @@ func search():
 
 		if search_timer.is_stopped():
 			search_timer.start()
+
+
+func set_nav_target(pos: Vector2):
+	if nav_agent.target_position.distance_to(pos) > 4.0:
+		nav_agent.target_position = pos
 
 
 func move_along_navigation(speed: float):

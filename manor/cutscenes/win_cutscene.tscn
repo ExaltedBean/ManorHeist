@@ -1,0 +1,178 @@
+[gd_scene format=4 uid="uid://b3wfpqjxw204j"]
+
+[ext_resource type="Script" uid="uid://c4khecpigx64e" path="res://cutscenes/cutscene.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://bqtobn27vki88" path="res://font/CloisterBlack.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://be3lko6k0afta" path="res://art/manor_tiles.png" id="3_jgfrn"]
+[ext_resource type="SpriteFrames" uid="uid://cgd1uh10b4kpv" path="res://assets/robin/robin_frames.tres" id="3_robin"]
+[ext_resource type="Texture2D" uid="uid://c8662ivn0qytu" path="res://assets/gold_coin/gold_coin.png" id="4_coin"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("2_font")
+font_size = 64
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_458ng"]
+texture = ExtResource("3_jgfrn")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_gnvyj"]
+sources/0 = SubResource("TileSetAtlasSource_458ng")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_458ng"]
+bg_color = Color(0, 0.5529412, 0.54901963, 0.20392157)
+corner_radius_top_left = 75
+corner_radius_top_right = 75
+corner_radius_bottom_right = 75
+corner_radius_bottom_left = 75
+
+[sub_resource type="LabelSettings" id="LabelSettings_dialogue"]
+font = ExtResource("2_font")
+font_size = 30
+
+[sub_resource type="Animation" id="Animation_play"]
+resource_name = "play"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage/Robin:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(420, 340), Vector2(760, 340)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage/Robin:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_win"]
+_data = {
+&"play": SubResource("Animation_play")
+}
+
+[node name="WinCutscene" type="Control" unique_id=1402628484]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+dialogue_key = "WIN"
+button_text = "Play Again"
+
+[node name="Background" type="ColorRect" parent="." unique_id=872016533]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18442912, 0.1553192, 0.08739605, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1213027819]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 48.0
+offset_right = 1140.0
+offset_bottom = 130.0
+text = "Heist Complete"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="Stage" type="Node2D" parent="." unique_id=1550520400]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Stage" unique_id=949285519]
+position = Vector2(200, 200)
+rotation = 3.1415927
+scale = Vector2(4.9332175, -3.5660615)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD8/wQAAAAAAAAAAAD8/wMAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wEAAAAAAAAAAAD8/wAAAAAAAAAAAAD7/wAAAAAAAAAAAAD7/wEAAAAAAAAAAAD7/wIAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wQAAAAAAAAAAAD6/wQAAAAAAAAAAAD6/wMAAAAAAAAAAAD6/wIAAAAAAAAAAAD6/wEAAAAAAAAAAAD6/wAAAAAAAAAAAAD5/wAAAAAAAAAAAAD5/wEAAAAAAAAAAAD5/wIAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD4/wQAAAAAAAAAAAD4/wMAAAAAAAAAAAD4/wIAAAAAAAAAAAD4/wEAAAAAAAAAAAD4/wAAAAAAAAAAAAD3/wAAAAAAAAAAAAD3/wEAAAAAAAAAAAD3/wIAAAAAAAAAAAD3/wMAAAAAAAAAAAD3/wQAAAAAAAAAAAD2/wQAAAAAAAAAAAD2/wMAAAAAAAAAAAD2/wIAAAAAAAAAAAD2/wEAAAAAAAAAAAD2/wAAAAAAAAAAAAD1/wAAAAAAAAAAAAD1/wEAAAAAAAAAAAD1/wIAAAAAAAAAAAD1/wMAAAAAAAAAAAD1/wQAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_gnvyj")
+
+[node name="Robin" type="AnimatedSprite2D" parent="Stage" unique_id=245383194]
+texture_filter = 2
+position = Vector2(420, 340)
+rotation = 1.5708
+sprite_frames = ExtResource("3_robin")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="Coin" type="Sprite2D" parent="Stage" unique_id=1688577701]
+texture_filter = 2
+position = Vector2(920, 340)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_coin")
+
+[node name="DialogueBox" type="Panel" parent="." unique_id=2121824627]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 520.0
+offset_right = 1140.0
+offset_bottom = 710.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_458ng")
+
+[node name="DialogueLabel" type="Label" parent="DialogueBox" unique_id=1059254524]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 972.0
+offset_bottom = 128.0
+label_settings = SubResource("LabelSettings_dialogue")
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="DialogueBox" unique_id=1134945493]
+layout_mode = 0
+offset_left = 799.0
+offset_top = 132.0
+offset_right = 959.0
+offset_bottom = 172.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "Next"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=583869366]
+libraries/ = SubResource("AnimationLibrary_win")
+autoplay = &"play"

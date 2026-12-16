@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" version="1.1" id="guard_sword_clean">
+  <g id="guard_sword" transform="matrix(8.888900,0,0,8.888900,-1158.882506,-543.774537)">
+    <path id="blade_light" d="M 136.94936,72.318346 L 137.09328,64.620851 L 137.74092,62.315097 L 138.38855,64.413835 L 138.31655,72.300037 Z" fill="#cccccc" />
+    <path id="blade_dark" d="M 137.74092,62.315097 L 137.09328,64.620851 L 136.94936,72.318346 L 137.63295,72.309146 Z" fill="#999999" />
+    <rect id="hilt" x="137.2751" y="72.455849" width="0.644052" height="1.97816" rx="0.103508" ry="0.103508" fill="#1a1a1a" />
+    <rect id="crossguard" x="136.07899" y="72.294846" width="2.990235" height="0.24" rx="0.12" ry="0.12" fill="#999999" />
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" version="1.1" id="crate_clean">
+  <g id="crate" transform="matrix(7.500000,0,0,7.500000,-149.572265,-506.331028)">
+    <rect id="crate_border" x="21.161711" y="69.64962" width="14.629182" height="12.789034" rx="0.2" ry="0.2" fill="#000000" />
+    <rect id="crate_body" x="21.89777" y="70.52369" width="13.157063" height="11.040892" rx="0.15" ry="0.15" fill="#28220b" />
+  </g>
+</svg>

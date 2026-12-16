@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dojqhlmre3f6g"]
+
+[ext_resource type="Script" uid="uid://ctjxq5piducf5" path="res://maid.gd" id="1_maid"]
+[ext_resource type="Texture2D" uid="uid://b1jl0kf6wdy1m" path="res://assets/maid/maid.png" id="2_maid_tex"]
+[ext_resource type="FontFile" uid="uid://bqtobn27vki88" path="res://font/CloisterBlack.ttf" id="3_jd6ue"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_maid"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 20.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_c5os4"]
+font = ExtResource("3_jd6ue")
+font_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_maid"]
+bg_color = Color(0.08, 0.09, 0.12, 0.78)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+
+[node name="Maid" type="CharacterBody2D" unique_id=1925681580]
+collision_layer = 2
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_maid")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1925681581]
+texture_filter = 2
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("2_maid_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1925681582]
+shape = SubResource("CircleShape2D_maid")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1925681585]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=1925681586]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1925681583]
+path_desired_distance = 16.0
+target_desired_distance = 12.0
+
+[node name="DialogueAnchor" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="DialogueAnchor" unique_id=1925681584]
+visible = false
+z_index = 10
+offset_left = -100.0
+offset_top = -90.0
+offset_right = 100.0
+offset_bottom = -20.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_maid")
+label_settings = SubResource("LabelSettings_c5os4")
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3

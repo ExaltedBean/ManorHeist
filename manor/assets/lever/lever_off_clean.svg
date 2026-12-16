@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" version="1.1" id="lever_off_clean">
+  <g id="lever_off" transform="matrix(9.000000,0,0,9.000000,-364.170077,-673.376796)">
+    <rect id="handle" x="93.318604" y="8.0776939" width="0.48794311" height="5.8227878" rx="0.10350838" ry="0.10350838" transform="rotate(54.04098)" fill="#b3b3b3" />
+    <rect id="base" x="41.735401" y="79.957611" width="11.678104" height="1.7240657" rx="0.10350838" ry="0.10350838" fill="#1a1a1a" />
+  </g>
+</svg>

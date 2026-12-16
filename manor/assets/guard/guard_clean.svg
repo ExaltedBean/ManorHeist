@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" version="1.1" id="guard_clean">
+  <g id="guard">
+    <rect id="guard_body" x="92.710556" y="169.2003" width="7.5700951" height="7.66294" rx="1.0961827" ry="1.0961827" transform="matrix(5.269974,-7.158206,5.095404,7.283502,-1326.192849,-505.542045)" fill="#999999" />
+    <path id="guard_crest" d="M 64.35,12.8 C 59.0,36.0 59.0,92.0 63.65,115.2 C 64.3,92.0 64.5,36.0 64.35,12.8 Z" fill="#1a1a1a" />
+  </g>
+</svg>
